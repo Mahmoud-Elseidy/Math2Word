@@ -172,12 +172,10 @@
   </style>
 <style>
 body{font-family:Segoe UI,Arial,sans-serif;max-width:820px;margin:32px auto;padding:0 22px;line-height:1.6;color:#1a1a1a}
-h1{border-bottom:2px solid #4aa3ff;padding-bottom:6px}
-h2{margin-top:28px}
+h1{border-bottom:2px solid #4aa3ff;padding-bottom:6px}h2{margin-top:28px}
 code{background:#f3f4f6;padding:1px 5px;border-radius:4px}
 pre{background:#f3f4f6;padding:12px;border-radius:8px;overflow:auto}
-table{border-collapse:collapse;margin:10px 0}
-td,th{border:1px solid #ccc;padding:6px 12px;text-align:left}
+table{border-collapse:collapse;margin:10px 0}td,th{border:1px solid #ccc;padding:6px 12px;text-align:left}
 blockquote{border-left:4px solid #b6d4fe;background:#eef6ff;margin:12px 0;padding:8px 14px;color:#333}
 </style></head>
 <body>
@@ -193,7 +191,7 @@ equations</strong> — not pictures.</p>
 version)</h2>
 <ol type="1">
 <li><strong>Double-click <code>Math2Word</code></strong> (the desktop
-shortcut, or <code>math2word.pyw</code>).</li>
+shortcut → the <code>.exe</code>, or <code>math2word.pyw</code>).</li>
 <li>In the chat, click the message’s <strong>Copy button</strong> (the
 little clipboard icon).</li>
 <li>In Math2Word, click <strong>📋 Paste from clipboard</strong>.</li>
@@ -236,6 +234,12 @@ found.</td>
 <td>Drag a box around any equation on screen; it’s read by OCR into
 LaTeX. Use this when a copy has no usable math, or for equations in
 images/PDFs.</td>
+</tr>
+<tr>
+<td><em>(drag &amp; drop)</em></td>
+<td>Drag an <strong>equation image</strong> (<code>.png/.jpg/…</code>)
+onto the window to OCR it, or a <strong>text file</strong>
+(<code>.txt/.md</code>) to load it.</td>
 </tr>
 <tr>
 <td>📄 <strong>Convert to Word…</strong></td>
@@ -312,8 +316,19 @@ then Convert with Source = <em>Plain text</em>.</p>
 The app already compensates for Windows scaling (125/150 %). If it’s
 still off, try snipping a slightly larger area around the equation.</p>
 <hr />
-<h2 id="if-you-ever-need-to-reinstall-the-engine">If you ever need to
-reinstall the engine</h2>
+<h2 id="two-ways-to-run-it">Two ways to run it</h2>
+<ul>
+<li><strong>The app (<code>.exe</code>)</strong> — no Python needed.
+Double-click the desktop shortcut (or
+<code>dist\Math2Word\Math2Word.exe</code>). Everything is bundled:
+Pandoc, the OCR model, drag-drop. This is the easy way to share or move
+it.</li>
+<li><strong>From source</strong> — run <code>math2word.pyw</code> with
+Python (needs the packages in <code>requirements.txt</code>). Smaller
+footprint; good for tweaking the code.</li>
+</ul>
+<h2 id="if-you-ever-need-to-reinstall-the-engine-source-mode">If you
+ever need to reinstall the engine (source mode)</h2>
 <p>Open PowerShell and run:</p>
 <pre><code>python -m pip install -r &quot;C:\References\Math2Word\requirements.txt&quot;</code></pre>
 <p>This installs everything: Pandoc (bundled), the HTML cleaner, the OCR

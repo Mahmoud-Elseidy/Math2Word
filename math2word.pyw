@@ -40,8 +40,12 @@ import pypandoc
 from bs4 import BeautifulSoup
 from PIL import Image, ImageGrab
 
-# repair.py lives next to this script — make it importable when launched by path
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+# Resolve the app's resource directory for both source runs and a frozen .exe
+if getattr(sys, "frozen", False):
+    _APP_DIR = sys._MEIPASS  # PyInstaller unpack dir
+else:
+    _APP_DIR = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, _APP_DIR)
 from repair import repair as repair_corrupted
 
 # Optional drag-and-drop support (graceful fallback if tkinterdnd2 is missing)
@@ -450,7 +454,7 @@ class App(_BaseTk):
         self.after(0, finish)
 
     def open_guide(self):
-        here = Path(__file__).resolve().parent
+        here = Path(_APP_DIR)
         guide = here / "GUIDE.html"
         target = guide if guide.exists() else (here / "README.md")
         if target.exists():

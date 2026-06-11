@@ -7,7 +7,7 @@ document with real, editable equations** — not pictures.
 
 ## Quick start (the 10-second version)
 
-1. **Double-click `Math2Word`** (the desktop shortcut, or `math2word.pyw`).
+1. **Double-click `Math2Word`** (the desktop shortcut → the `.exe`, or `math2word.pyw`).
 2. In the chat, click the message's **Copy button** (the little clipboard icon).
 3. In Math2Word, click **📋 Paste from clipboard**.
 4. Click **👁 Preview** — your browser opens and shows the equations rendered.
@@ -26,6 +26,7 @@ That's the whole workflow: **Copy → Paste → Preview → Convert.**
 | 📋 **Paste from clipboard** | Grabs the copied message, including the hidden *rich* math (MathML) that the plain text loses. **Use this, not Ctrl+V.** |
 | 👁 **Preview** | Opens the result in your browser with equations fully rendered, *before* you save. A banner tells you how many equations were found. |
 | ✂ **Snip equation** | Drag a box around any equation on screen; it's read by OCR into LaTeX. Use this when a copy has no usable math, or for equations in images/PDFs. |
+| *(drag & drop)* | Drag an **equation image** (`.png/.jpg/…`) onto the window to OCR it, or a **text file** (`.txt/.md`) to load it. |
 | 📄 **Convert to Word…** | Saves the `.docx` with native Word equations. |
 | 🧹 **Clear** | Empties the box. |
 | ❓ **Guide** | Opens this guide. |
@@ -89,7 +90,15 @@ try snipping a slightly larger area around the equation.
 
 ---
 
-## If you ever need to reinstall the engine
+## Two ways to run it
+
+- **The app (`.exe`)** — no Python needed. Double-click the desktop shortcut
+  (or `dist\Math2Word\Math2Word.exe`). Everything is bundled: Pandoc, the OCR
+  model, drag-drop. This is the easy way to share or move it.
+- **From source** — run `math2word.pyw` with Python (needs the packages in
+  `requirements.txt`). Smaller footprint; good for tweaking the code.
+
+## If you ever need to reinstall the engine (source mode)
 
 Open PowerShell and run:
 
