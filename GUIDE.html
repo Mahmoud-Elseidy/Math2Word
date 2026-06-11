@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>Math2Word ? Guide</title>
+  <title>Math2Word - Guide</title>
   <style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -180,7 +180,7 @@ blockquote{border-left:4px solid #b6d4fe;background:#eef6ff;margin:12px 0;paddin
 </style></head>
 <body>
 <header id="title-block-header">
-<h1 class="title">Math2Word ? Guide</h1>
+<h1 class="title">Math2Word - Guide</h1>
 </header>
 <h1 id="math2word">Math2Word</h1>
 <p>Turn any math-heavy message from <strong>ChatGPT, Claude, or
@@ -194,11 +194,11 @@ version)</h2>
 shortcut → the <code>.exe</code>, or <code>math2word.pyw</code>).</li>
 <li>In the chat, click the message’s <strong>Copy button</strong> (the
 little clipboard icon).</li>
-<li>In Math2Word, click <strong>📋 Paste from clipboard</strong>.</li>
-<li>Click <strong>👁 Preview</strong> — your browser opens and shows the
+<li>In Math2Word, click <strong>Paste from clipboard</strong>.</li>
+<li>Click <strong>Preview</strong> — your browser opens and shows the
 equations rendered. If they look right, continue. If not, see
 <em>Troubleshooting</em> below.</li>
-<li>Click <strong>📄 Convert to Word…</strong>, choose where to save —
+<li>Click <strong>Convert to Word…</strong>, choose where to save —
 done. The file opens automatically.</li>
 </ol>
 <p>That’s the whole workflow: <strong>Copy → Paste → Preview →
@@ -218,19 +218,19 @@ Convert.</strong></p>
 </thead>
 <tbody>
 <tr>
-<td>📋 <strong>Paste from clipboard</strong></td>
+<td><strong>Paste from clipboard</strong></td>
 <td>Grabs the copied message, including the hidden <em>rich</em> math
 (MathML) that the plain text loses. <strong>Use this, not
 Ctrl+V.</strong></td>
 </tr>
 <tr>
-<td>👁 <strong>Preview</strong></td>
+<td><strong>Preview</strong></td>
 <td>Opens the result in your browser with equations fully rendered,
 <em>before</em> you save. A banner tells you how many equations were
 found.</td>
 </tr>
 <tr>
-<td>✂ <strong>Snip equation</strong></td>
+<td><strong>Snip equation</strong></td>
 <td>Drag a box around any equation on screen; it’s read by OCR into
 LaTeX. Use this when a copy has no usable math, or for equations in
 images/PDFs.</td>
@@ -242,15 +242,15 @@ onto the window to OCR it, or a <strong>text file</strong>
 (<code>.txt/.md</code>) to load it.</td>
 </tr>
 <tr>
-<td>📄 <strong>Convert to Word…</strong></td>
+<td><strong>Convert to Word…</strong></td>
 <td>Saves the <code>.docx</code> with native Word equations.</td>
 </tr>
 <tr>
-<td>🧹 <strong>Clear</strong></td>
+<td><strong>Clear</strong></td>
 <td>Empties the box.</td>
 </tr>
 <tr>
-<td>❓ <strong>Guide</strong></td>
+<td><strong>Guide</strong></td>
 <td>Opens this guide.</td>
 </tr>
 </tbody>
@@ -271,17 +271,17 @@ Claude, and Gemini.</p>
 <p>If you select the message text with the mouse and copy, the equations
 arrive <em>broken</em> — fractions become <code>=====</code> bars, minus
 signs become <code>-----</code>, etc. Math2Word <strong>detects this and
-rebuilds the equations automatically.</strong> You’ll see <strong>“✓
-Rendered copy — math will be auto-repaired”</strong>. Preview to
-confirm.</p>
-<h3 id="snip-universal-fallback">3. ✂ Snip <em>(universal
+rebuilds the equations automatically.</strong> You’ll see the badge
+<strong>“Rendered copy — math will be auto-repaired”</strong>. Preview
+to confirm.</p>
+<h3 id="snip-universal-fallback">3. Snip <em>(universal
 fallback)</em></h3>
 <p>When there’s no usable text at all — an equation inside an image, a
-PDF, a screenshot, or a copy that can’t be repaired — click <strong>✂
-Snip</strong>, drag a box around <strong>one equation</strong>, and it’s
-read into the editor as <code>$$…$$</code>. Edit if needed, then
-Preview/Convert. The OCR model loads on your first snip (a few seconds,
-once per session).</p>
+PDF, a screenshot, or a copy that can’t be repaired — click
+<strong>Snip</strong>, drag a box around <strong>one equation</strong>,
+and it’s read into the editor as <code>$$…$$</code>. Edit if needed,
+then Preview/Convert. The OCR model loads on your first snip (a few
+seconds, once per session).</p>
 <blockquote>
 <p><strong>Snip tip:</strong> one equation per box. For several
 equations, snip them one at a time — each result is appended to the
@@ -301,7 +301,7 @@ lists</li>
 <p><strong>Preview says “0 equations” but the message had math.</strong>
 Your copy lost the math. Re-copy using the chat’s <strong>Copy
 button</strong> (not mouse-select), Paste again, and Preview. If it
-still fails, use <strong>✂ Snip</strong>.</p>
+still fails, use <strong>Snip</strong>.</p>
 <p><strong>An equation came out wrong after Snip.</strong> OCR isn’t
 perfect. The result sits in the editor as <code>$$…$$</code> — just fix
 the LaTeX by hand, then Preview again. (It’s most accurate on crisp,

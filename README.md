@@ -9,10 +9,10 @@ document with real, editable equations** — not pictures.
 
 1. **Double-click `Math2Word`** (the desktop shortcut → the `.exe`, or `math2word.pyw`).
 2. In the chat, click the message's **Copy button** (the little clipboard icon).
-3. In Math2Word, click **📋 Paste from clipboard**.
-4. Click **👁 Preview** — your browser opens and shows the equations rendered.
+3. In Math2Word, click **Paste from clipboard**.
+4. Click **Preview** — your browser opens and shows the equations rendered.
    If they look right, continue. If not, see *Troubleshooting* below.
-5. Click **📄 Convert to Word…**, choose where to save — done. The file opens
+5. Click **Convert to Word…**, choose where to save — done. The file opens
    automatically.
 
 That's the whole workflow: **Copy → Paste → Preview → Convert.**
@@ -23,13 +23,13 @@ That's the whole workflow: **Copy → Paste → Preview → Convert.**
 
 | Button | What it does |
 |---|---|
-| 📋 **Paste from clipboard** | Grabs the copied message, including the hidden *rich* math (MathML) that the plain text loses. **Use this, not Ctrl+V.** |
-| 👁 **Preview** | Opens the result in your browser with equations fully rendered, *before* you save. A banner tells you how many equations were found. |
-| ✂ **Snip equation** | Drag a box around any equation on screen; it's read by OCR into LaTeX. Use this when a copy has no usable math, or for equations in images/PDFs. |
+| **Paste from clipboard** | Grabs the copied message, including the hidden *rich* math (MathML) that the plain text loses. **Use this, not Ctrl+V.** |
+| **Preview** | Opens the result in your browser with equations fully rendered, *before* you save. A banner tells you how many equations were found. |
+| **Snip equation** | Drag a box around any equation on screen; it's read by OCR into LaTeX. Use this when a copy has no usable math, or for equations in images/PDFs. |
 | *(drag & drop)* | Drag an **equation image** (`.png/.jpg/…`) onto the window to OCR it, or a **text file** (`.txt/.md`) to load it. |
-| 📄 **Convert to Word…** | Saves the `.docx` with native Word equations. |
-| 🧹 **Clear** | Empties the box. |
-| ❓ **Guide** | Opens this guide. |
+| **Convert to Word…** | Saves the `.docx` with native Word equations. |
+| **Clear** | Empties the box. |
+| **Guide** | Opens this guide. |
 
 `Source` radio: leave it on **Auto** — the app picks the best path. *Rich math*
 forces the clipboard's MathML; *Plain text* forces whatever is in the box.
@@ -46,11 +46,11 @@ clipboard and converts perfectly. Works for ChatGPT, Claude, and Gemini.
 If you select the message text with the mouse and copy, the equations arrive
 *broken* — fractions become `=====` bars, minus signs become `-----`, etc.
 Math2Word **detects this and rebuilds the equations automatically.** You'll see
-**"✓ Rendered copy — math will be auto-repaired"**. Preview to confirm.
+the badge **"Rendered copy — math will be auto-repaired"**. Preview to confirm.
 
-### 3. ✂ Snip  *(universal fallback)*
+### 3. Snip  *(universal fallback)*
 When there's no usable text at all — an equation inside an image, a PDF, a
-screenshot, or a copy that can't be repaired — click **✂ Snip**, drag a box
+screenshot, or a copy that can't be repaired — click **Snip**, drag a box
 around **one equation**, and it's read into the editor as `$$…$$`. Edit if
 needed, then Preview/Convert. The OCR model loads on your first snip (a few
 seconds, once per session).
@@ -72,7 +72,7 @@ seconds, once per session).
 
 **Preview says "0 equations" but the message had math.**
 Your copy lost the math. Re-copy using the chat's **Copy button** (not
-mouse-select), Paste again, and Preview. If it still fails, use **✂ Snip**.
+mouse-select), Paste again, and Preview. If it still fails, use **Snip**.
 
 **An equation came out wrong after Snip.**
 OCR isn't perfect. The result sits in the editor as `$$…$$` — just fix the
