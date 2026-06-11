@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+
+# PyInstaller build output (large; not source)
+build/
+dist/
+*.manifest
+
+# Generated / scratch
+m2w_preview_*.html
+*.docx
+_*.txt
+_*.png

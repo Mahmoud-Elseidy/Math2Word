@@ -1,0 +1,106 @@
+# Math2Word
+
+Turn any math-heavy message from **ChatGPT, Claude, or Gemini** into a **Word
+document with real, editable equations** — not pictures.
+
+---
+
+## Quick start (the 10-second version)
+
+1. **Double-click `Math2Word`** (the desktop shortcut, or `math2word.pyw`).
+2. In the chat, click the message's **Copy button** (the little clipboard icon).
+3. In Math2Word, click **📋 Paste from clipboard**.
+4. Click **👁 Preview** — your browser opens and shows the equations rendered.
+   If they look right, continue. If not, see *Troubleshooting* below.
+5. Click **📄 Convert to Word…**, choose where to save — done. The file opens
+   automatically.
+
+That's the whole workflow: **Copy → Paste → Preview → Convert.**
+
+---
+
+## The buttons
+
+| Button | What it does |
+|---|---|
+| 📋 **Paste from clipboard** | Grabs the copied message, including the hidden *rich* math (MathML) that the plain text loses. **Use this, not Ctrl+V.** |
+| 👁 **Preview** | Opens the result in your browser with equations fully rendered, *before* you save. A banner tells you how many equations were found. |
+| ✂ **Snip equation** | Drag a box around any equation on screen; it's read by OCR into LaTeX. Use this when a copy has no usable math, or for equations in images/PDFs. |
+| 📄 **Convert to Word…** | Saves the `.docx` with native Word equations. |
+| 🧹 **Clear** | Empties the box. |
+| ❓ **Guide** | Opens this guide. |
+
+`Source` radio: leave it on **Auto** — the app picks the best path. *Rich math*
+forces the clipboard's MathML; *Plain text* forces whatever is in the box.
+
+---
+
+## Three ways to get math in (most to least reliable)
+
+### 1. Copy button → Paste  *(best)*
+Use the chat message's **Copy button**. This puts clean LaTeX/MathML on the
+clipboard and converts perfectly. Works for ChatGPT, Claude, and Gemini.
+
+### 2. Mouse-selected copy → Paste  *(auto-repaired)*
+If you select the message text with the mouse and copy, the equations arrive
+*broken* — fractions become `=====` bars, minus signs become `-----`, etc.
+Math2Word **detects this and rebuilds the equations automatically.** You'll see
+**"✓ Rendered copy — math will be auto-repaired"**. Preview to confirm.
+
+### 3. ✂ Snip  *(universal fallback)*
+When there's no usable text at all — an equation inside an image, a PDF, a
+screenshot, or a copy that can't be repaired — click **✂ Snip**, drag a box
+around **one equation**, and it's read into the editor as `$$…$$`. Edit if
+needed, then Preview/Convert. The OCR model loads on your first snip (a few
+seconds, once per session).
+
+> **Snip tip:** one equation per box. For several equations, snip them one at a
+> time — each result is appended to the editor.
+
+---
+
+## What converts
+
+- Equations — inline (`$…$`) and display (`$$…$$`), as **native Word equations**
+- Headings, **bold**, *italic*, bullet/numbered lists
+- Tables (Markdown pipe tables)
+
+---
+
+## Troubleshooting
+
+**Preview says "0 equations" but the message had math.**
+Your copy lost the math. Re-copy using the chat's **Copy button** (not
+mouse-select), Paste again, and Preview. If it still fails, use **✂ Snip**.
+
+**An equation came out wrong after Snip.**
+OCR isn't perfect. The result sits in the editor as `$$…$$` — just fix the
+LaTeX by hand, then Preview again. (It's most accurate on crisp, zoomed-in
+equations; zoom the chat in before snipping if an equation is tiny.)
+
+**The Word equations show as code like `\frac{a}{b}` instead of a fraction.**
+That means the math wasn't recognized as math. Re-copy with the Copy button, or
+wrap inline math yourself as `$ … $` and display math as `$$ … $$` in the box,
+then Convert with Source = *Plain text*.
+
+**Snip box grabbed the wrong area (display scaling).**
+The app already compensates for Windows scaling (125/150 %). If it's still off,
+try snipping a slightly larger area around the equation.
+
+---
+
+## If you ever need to reinstall the engine
+
+Open PowerShell and run:
+
+```
+python -m pip install -r "C:\References\Math2Word\requirements.txt"
+```
+
+This installs everything: Pandoc (bundled), the HTML cleaner, the OCR model,
+and imaging support.
+
+---
+
+*Files: `math2word.pyw` (the app), `repair.py` (broken-copy rebuilder),
+`requirements.txt` (dependencies), `GUIDE.html` (this guide, rendered).*

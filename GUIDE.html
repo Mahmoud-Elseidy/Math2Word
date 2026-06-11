@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Math2Word ? Guide</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+<style>
+body{font-family:Segoe UI,Arial,sans-serif;max-width:820px;margin:32px auto;padding:0 22px;line-height:1.6;color:#1a1a1a}
+h1{border-bottom:2px solid #4aa3ff;padding-bottom:6px}
+h2{margin-top:28px}
+code{background:#f3f4f6;padding:1px 5px;border-radius:4px}
+pre{background:#f3f4f6;padding:12px;border-radius:8px;overflow:auto}
+table{border-collapse:collapse;margin:10px 0}
+td,th{border:1px solid #ccc;padding:6px 12px;text-align:left}
+blockquote{border-left:4px solid #b6d4fe;background:#eef6ff;margin:12px 0;padding:8px 14px;color:#333}
+</style></head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Math2Word ? Guide</h1>
+</header>
+<h1 id="math2word">Math2Word</h1>
+<p>Turn any math-heavy message from <strong>ChatGPT, Claude, or
+Gemini</strong> into a <strong>Word document with real, editable
+equations</strong> — not pictures.</p>
+<hr />
+<h2 id="quick-start-the-10-second-version">Quick start (the 10-second
+version)</h2>
+<ol type="1">
+<li><strong>Double-click <code>Math2Word</code></strong> (the desktop
+shortcut, or <code>math2word.pyw</code>).</li>
+<li>In the chat, click the message’s <strong>Copy button</strong> (the
+little clipboard icon).</li>
+<li>In Math2Word, click <strong>📋 Paste from clipboard</strong>.</li>
+<li>Click <strong>👁 Preview</strong> — your browser opens and shows the
+equations rendered. If they look right, continue. If not, see
+<em>Troubleshooting</em> below.</li>
+<li>Click <strong>📄 Convert to Word…</strong>, choose where to save —
+done. The file opens automatically.</li>
+</ol>
+<p>That’s the whole workflow: <strong>Copy → Paste → Preview →
+Convert.</strong></p>
+<hr />
+<h2 id="the-buttons">The buttons</h2>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>Button</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>📋 <strong>Paste from clipboard</strong></td>
+<td>Grabs the copied message, including the hidden <em>rich</em> math
+(MathML) that the plain text loses. <strong>Use this, not
+Ctrl+V.</strong></td>
+</tr>
+<tr>
+<td>👁 <strong>Preview</strong></td>
+<td>Opens the result in your browser with equations fully rendered,
+<em>before</em> you save. A banner tells you how many equations were
+found.</td>
+</tr>
+<tr>
+<td>✂ <strong>Snip equation</strong></td>
+<td>Drag a box around any equation on screen; it’s read by OCR into
+LaTeX. Use this when a copy has no usable math, or for equations in
+images/PDFs.</td>
+</tr>
+<tr>
+<td>📄 <strong>Convert to Word…</strong></td>
+<td>Saves the <code>.docx</code> with native Word equations.</td>
+</tr>
+<tr>
+<td>🧹 <strong>Clear</strong></td>
+<td>Empties the box.</td>
+</tr>
+<tr>
+<td>❓ <strong>Guide</strong></td>
+<td>Opens this guide.</td>
+</tr>
+</tbody>
+</table>
+<p><code>Source</code> radio: leave it on <strong>Auto</strong> — the
+app picks the best path. <em>Rich math</em> forces the clipboard’s
+MathML; <em>Plain text</em> forces whatever is in the box.</p>
+<hr />
+<h2 id="three-ways-to-get-math-in-most-to-least-reliable">Three ways to
+get math in (most to least reliable)</h2>
+<h3 id="copy-button-paste-best">1. Copy button → Paste
+<em>(best)</em></h3>
+<p>Use the chat message’s <strong>Copy button</strong>. This puts clean
+LaTeX/MathML on the clipboard and converts perfectly. Works for ChatGPT,
+Claude, and Gemini.</p>
+<h3 id="mouse-selected-copy-paste-auto-repaired">2. Mouse-selected copy
+→ Paste <em>(auto-repaired)</em></h3>
+<p>If you select the message text with the mouse and copy, the equations
+arrive <em>broken</em> — fractions become <code>=====</code> bars, minus
+signs become <code>-----</code>, etc. Math2Word <strong>detects this and
+rebuilds the equations automatically.</strong> You’ll see <strong>“✓
+Rendered copy — math will be auto-repaired”</strong>. Preview to
+confirm.</p>
+<h3 id="snip-universal-fallback">3. ✂ Snip <em>(universal
+fallback)</em></h3>
+<p>When there’s no usable text at all — an equation inside an image, a
+PDF, a screenshot, or a copy that can’t be repaired — click <strong>✂
+Snip</strong>, drag a box around <strong>one equation</strong>, and it’s
+read into the editor as <code>$$…$$</code>. Edit if needed, then
+Preview/Convert. The OCR model loads on your first snip (a few seconds,
+once per session).</p>
+<blockquote>
+<p><strong>Snip tip:</strong> one equation per box. For several
+equations, snip them one at a time — each result is appended to the
+editor.</p>
+</blockquote>
+<hr />
+<h2 id="what-converts">What converts</h2>
+<ul>
+<li>Equations — inline (<code>$…$</code>) and display
+(<code>$$…$$</code>), as <strong>native Word equations</strong></li>
+<li>Headings, <strong>bold</strong>, <em>italic</em>, bullet/numbered
+lists</li>
+<li>Tables (Markdown pipe tables)</li>
+</ul>
+<hr />
+<h2 id="troubleshooting">Troubleshooting</h2>
+<p><strong>Preview says “0 equations” but the message had math.</strong>
+Your copy lost the math. Re-copy using the chat’s <strong>Copy
+button</strong> (not mouse-select), Paste again, and Preview. If it
+still fails, use <strong>✂ Snip</strong>.</p>
+<p><strong>An equation came out wrong after Snip.</strong> OCR isn’t
+perfect. The result sits in the editor as <code>$$…$$</code> — just fix
+the LaTeX by hand, then Preview again. (It’s most accurate on crisp,
+zoomed-in equations; zoom the chat in before snipping if an equation is
+tiny.)</p>
+<p><strong>The Word equations show as code like <code>\frac{a}{b}</code>
+instead of a fraction.</strong> That means the math wasn’t recognized as
+math. Re-copy with the Copy button, or wrap inline math yourself as
+<code>$ … $</code> and display math as <code>$$ … $$</code> in the box,
+then Convert with Source = <em>Plain text</em>.</p>
+<p><strong>Snip box grabbed the wrong area (display scaling).</strong>
+The app already compensates for Windows scaling (125/150 %). If it’s
+still off, try snipping a slightly larger area around the equation.</p>
+<hr />
+<h2 id="if-you-ever-need-to-reinstall-the-engine">If you ever need to
+reinstall the engine</h2>
+<p>Open PowerShell and run:</p>
+<pre><code>python -m pip install -r &quot;C:\References\Math2Word\requirements.txt&quot;</code></pre>
+<p>This installs everything: Pandoc (bundled), the HTML cleaner, the OCR
+model, and imaging support.</p>
+<hr />
+<p><em>Files: <code>math2word.pyw</code> (the app),
+<code>repair.py</code> (broken-copy rebuilder),
+<code>requirements.txt</code> (dependencies), <code>GUIDE.html</code>
+(this guide, rendered).</em></p>
+</body>
+</html>
