@@ -1,7 +1,7 @@
 # Build Math2Word.exe (onedir) with PyInstaller.
 # Bundles Pandoc, the pix2tex OCR model weights, torch, and drag-drop support.
 $ErrorActionPreference = "Stop"
-$root = "C:\References\Math2Word"
+$root = $PSScriptRoot   # the folder this script lives in — portable across machines
 
 pyinstaller --noconfirm --windowed --name Math2Word `
   --distpath "$root\dist" --workpath "$root\build" --specpath "$root" `

@@ -1,4 +1,5 @@
 pypandoc-binary
 beautifulsoup4
 pillow
+tkinterdnd2
 pix2tex

@@ -5,6 +5,38 @@ document with real, editable equations** — not pictures.
 
 ---
 
+## Install
+
+**Requirements:** Windows, Python 3.9+ (with Tkinter, which is included in the
+standard [python.org](https://www.python.org/downloads/) installer).
+
+**Option A — run from source:**
+
+```bash
+git clone https://github.com/Mahmoud-Elseidy/Math2Word.git
+cd Math2Word
+pip install -r requirements.txt
+python math2word.pyw
+```
+
+**Option B — build a standalone `.exe`** (runs with no Python installed):
+
+```powershell
+git clone https://github.com/Mahmoud-Elseidy/Math2Word.git
+cd Math2Word
+pip install -r requirements.txt pyinstaller
+powershell -ExecutionPolicy Bypass -File build_exe.ps1
+```
+
+The app is built to `dist\Math2Word\Math2Word.exe`. It's large (~1.2 GB) because
+it bundles PyTorch and the local OCR model. To share it, zip the whole
+`dist\Math2Word` folder.
+
+> The first run downloads nothing extra — Pandoc and the OCR weights are
+> installed with the packages above (and bundled into the `.exe`).
+
+---
+
 ## Quick start (the 10-second version)
 
 1. **Double-click `Math2Word`** (the desktop shortcut → the `.exe`, or `math2word.pyw`).
@@ -100,14 +132,14 @@ try snipping a slightly larger area around the equation.
 
 ## If you ever need to reinstall the engine (source mode)
 
-Open PowerShell and run:
+From the project folder, run:
 
 ```
-python -m pip install -r "C:\References\Math2Word\requirements.txt"
+pip install -r requirements.txt
 ```
 
-This installs everything: Pandoc (bundled), the HTML cleaner, the OCR model,
-and imaging support.
+This installs everything: Pandoc (bundled), the HTML cleaner, drag-drop, the OCR
+model, and imaging support.
 
 ---
 
