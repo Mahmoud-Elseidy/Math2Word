@@ -161,17 +161,25 @@ def text_has_math(text: str) -> bool:
 # --------------------------------------------------------------------------- #
 #  Source resolution + conversion
 # --------------------------------------------------------------------------- #
-def is_block_corrupted(text: str) -> bool:
-    """Recoverable [ ... ] block corruption: '[' alone on a line + '====' bars."""
-    return bool(re.search(r"^\s*\[\s*$", text, re.MULTILINE)
-                and re.search(r"^=+$", text, re.MULTILINE))
+_BRACKET_BLOCK = re.compile(r"^[ \t]*\[[ \t]*\n(.*?)\n[ \t]*\][ \t]*$",
+                            re.MULTILINE | re.DOTALL)
+
+
+def has_bracket_math(text: str) -> bool:
+    """Bare '[ ... ]'-on-their-own-lines display math, with LaTeX-ish content.
+    Covers ChatGPT's Copy-button output (clean) AND the mouse-selected variant
+    with '====' bars — repair_corrupted() rebuilds both."""
+    for inner in _BRACKET_BLOCK.findall(text):
+        if re.search(r"[\\_^=]|[βεθμασγδλ]", inner):
+            return True
+    return False
 
 
 def resolve_source(use_rich: bool, cf_html: str, text: str):
     """Return (input_string, pandoc_input_format)."""
     if use_rich:
         return clean_html(extract_fragment(cf_html)), "html"
-    if is_block_corrupted(text):           # mouse-selected copy → rebuild the LaTeX
+    if has_bracket_math(text):             # bare-bracket math → normalize to $$/$ via repair
         text = repair_corrupted(text)
     return normalize_math(text), MD_FORMAT
 
@@ -276,9 +284,9 @@ class App(_BaseTk):
             if not txt:
                 messagebox.showwarning("Math2Word", "Nothing to convert — paste a message first.")
                 return False
-            # is_block_corrupted copies ARE rebuilt automatically (resolve_source).
+            # Bare-bracket math IS rebuilt automatically (resolve_source).
             # Only warn for the unrecoverable kind (no [ ] blocks, no real math).
-            if looks_corrupted(txt) and not is_block_corrupted(txt) and not text_has_math(txt):
+            if looks_corrupted(txt) and not has_bracket_math(txt) and not text_has_math(txt):
                 if not messagebox.askyesno("Math2Word — math looks broken",
                         "This text looks like a mouse-selected copy whose equations have "
                         "collapsed into bars/brackets, and I can't recover the structure.\n\n"
@@ -299,10 +307,10 @@ class App(_BaseTk):
         if html_has_math(self.captured_html):
             self.badge.set("✓ Rich math detected")
             self.status.set("Rich math captured. Click 👁 Preview to verify, then Convert.")
-        elif is_block_corrupted(plain):
-            self.badge.set("✓ Rendered copy — math will be auto-repaired")
-            self.status.set("This is a mouse-selected copy; I'll rebuild the equations on "
-                            "convert. Click 👁 Preview to verify the result.")
+        elif has_bracket_math(plain):
+            self.badge.set("✓ Math detected — will convert to equations")
+            self.status.set("Bracketed LaTeX found (Copy-button or mouse-selected). I'll turn "
+                            "it into equations on convert. Click 👁 Preview to verify.")
         elif looks_corrupted(plain) and not text_has_math(plain):
             self.badge.set("⚠ Looks like a rendered copy — math may be lost")
             self.status.set("This copy has no real equations. Re-copy with the chat's "
